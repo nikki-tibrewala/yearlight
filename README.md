@@ -12,9 +12,10 @@ A cozy Christmas circle for looking back on the year with people you love. It ru
 
 ## Tips for hosts
 
-- Show your QR code so people can scan it and join. Tap **Invite** to see it again.
+- Show your QR code so people can scan it and join. It's on the host's circle page.
 - The same Wi-Fi works best, so use it if you can.
-- Keep the page open and your screen on until the end, because everyone connects through your device. A laptop works well.
+- Keep the page open and your screen on, at least until everyone has joined. Everyone connects through your device, so if it locks later, the circle pauses until you unlock it and come back.
+- Plug in and turn off battery saver. A laptop works well.
 - A circle can have up to 24 people.
 
 ## Where answers go
