@@ -12,7 +12,8 @@ A cozy Christmas circle for looking back on the year with people you love. It ru
 
 ## Tips for hosts
 
-- Put everyone on the same Wi-Fi.
+- Show your QR code so people can scan it and join. Tap **Invite** to see it again.
+- The same Wi-Fi works best, so use it if you can.
 - Keep the page open and your screen on until the end, because everyone connects through your device. A laptop works well.
 - A circle can have up to 24 people.
 
@@ -26,4 +27,4 @@ Phones find each other through the free public PeerJS service, so an internet co
 
 The whole app is `index.html`. Any static web host can serve it, with no build step.
 
-Includes [PeerJS](https://peerjs.com) (MIT License) and the Young Serif and Figtree fonts (SIL Open Font License).
+Includes [PeerJS](https://peerjs.com) and qrcode-generator (both MIT License) and the Young Serif and Figtree fonts (SIL Open Font License).
