@@ -24,6 +24,12 @@ There is no database. Private answers stay on the phone they were typed on. Shar
 
 Phones talk through free public message relays run by EMQX and HiveMQ. Messages are encrypted on each phone first, so the relays pass along scrambled text and can't read names or answers. These relays are free and come with no uptime promise. The app uses both, so it can still connect if one is down.
 
+## Usage counts
+
+The app counts how many circles are created and how many people join, using [GoatCounter](https://www.goatcounter.com). It sends only the words `circle-created` or `person-joined`. It sends no names, answers, tokens or page addresses, and it sets no cookies. As with any website, GoatCounter's server sees the usual connection details, such as browser type and rough location.
+
+To use another GoatCounter site or turn counting off, change `GOATCOUNTER_CODE` near the top of `index.html`.
+
 ## Put it online
 
 The whole app is `index.html`. Any static web host can serve it, with no build step.

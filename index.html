@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* ===== USAGE COUNTS: put your GoatCounter code between the quotes. Leave it empty to turn counting off. ===== */
+const GOATCOUNTER_CODE='auralink';
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14322d">
 <title>Yearlight</title>
@@ -192,6 +196,15 @@ const code=n=>Array.from({length:n},()=>ABC[rnd(ABC.length)]).join('');
 const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 function h(tag,props,...kids){const e=document.createElement(tag);for(const k in props||{}){if(k==='on')e.addEventListener('click',props.on);else if(k in e)e[k]=props[k];else e.setAttribute(k,props[k])}e.append(...kids);return e}
 
+/* ---------- anonymous usage counts ----------
+   Sends only a fixed event name, 'circle-created' or 'person-joined'. No name, answer, token or page address goes with it.
+   ns=true counts every event, because people on one Wi-Fi with similar phones would otherwise be merged into one. */
+function count(event){
+  const site=GOATCOUNTER_CODE.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\.goatcounter\.com.*$/,'');
+  if(!/^[a-z0-9-]+$/.test(site)||location.protocol!=='https:'||window.top!==window)return;
+  try{fetch('https://'+site+'.goatcounter.com/count?p='+event+'&e=true&ns=true&rnd='+Date.now(),{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true}).catch(()=>{})}catch(e){}
+}
+
 /* ---------- state ---------- */
 let role=null, token='', me='', S=null;      // S: the shared picture everyone sees
 let H=null;                                   // host only: S plus each person's secret key
@@ -357,7 +370,7 @@ async function openGuest(){
     net(up?'Waiting for the host\'s phone. Ask them to unlock it and open the app.':'Can\'t connect. Check your internet; this keeps trying.');openGuest()},14000);
   function guestGot(m){
     if(g!==gen||!m)return;lastSeen=Date.now();
-    if(m.t==='welcome'){clearTimeout(retryT);alive=true;me=m.you;net('');saveMine();store.set('last',{token,role:'guest'})}
+    if(m.t==='welcome'){clearTimeout(retryT);alive=true;me=m.you;net('');if(!mine.counted){mine.counted=true;count('person-joined')}saveMine();store.set('last',{token,role:'guest'})}
     else if(m.t==='ans')heard[m.id]=m;
     else if(m.t==='state'){for(const p of m.s.people)p.answers=p.open&&heard[p.id]&&heard[p.id].av===p.av?heard[p.id].answers:null;gotState(m.s);syncMine()}
     else if(m.t==='no')fail(m.r);
@@ -512,7 +525,7 @@ $('hostForm').addEventListener('submit',e=>{e.preventDefault();
   const name=$('hname').value.trim(),questions=$('qs').value.split('\n').map(q=>q.trim().slice(0,200)).filter(Boolean).slice(0,12);
   if(!name)return $('herr').textContent='Add your name.';if(!questions.length)return $('herr').textContent='Add at least one question.';
   reset();token=code(6);loadMine(name);saveMine();const id=code(8);
-  H={questions,hostId:id,current:null,nominator:null,spin:0,people:[{id,key:mine.key,name,done:false,open:false,answers:null,turn:0,av:0}]};startHost()});
+  H={questions,hostId:id,current:null,nominator:null,spin:0,people:[{id,key:mine.key,name,done:false,open:false,answers:null,turn:0,av:0}]};startHost();count('circle-created')});
 $('joinForm').addEventListener('submit',e=>{e.preventDefault();
   const t=$('jtoken').value.toUpperCase().replace(/[^A-Z0-9]/g,''),name=$('jname').value.trim();
   if(t.length!==6)return $('jerr').textContent='The token has 6 letters and numbers.';if(!name)return $('jerr').textContent='Add your name.';
